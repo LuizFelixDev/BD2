@@ -28,3 +28,15 @@ O **MongoDB** é um sistema de gerenciamento de banco de dados NoSQL de código 
 ## 3. Modelo de Dados Adotado
 
 Para o cenário proposto (Gerenciamento de Atividades em Projetos com Empregados), optou-se pela estratégia de **documentos incorporados** para as Atividades dentro da coleção de Projetos, dado que uma atividade não existe de forma independente fora do contexto de um projeto. Os Empregados são mantidos em uma coleção separada e referenciados por seus respectivos identificadores exclusivos (`_id`), evitando redundâncias desnecessárias.
+
+## 4. Inicialização do Servidor (Docker)
+
+O servidor foi configurado via Docker Compose com controle de acesso ativado. 
+
+### Comandos de Inicialização:
+```bash
+# Para subir o servidor
+docker compose up -d
+
+# String de Conexão da Aplicação:
+mongodb://app_user:user_atividades_2026@localhost:27017/AtividadesProj?authSource=AtividadesProj
